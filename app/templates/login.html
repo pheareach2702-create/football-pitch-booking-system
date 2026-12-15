@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Account | PitchBook</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">⚽ PitchBook</a><a href="/">Back to home</a>
+    </header>
+    <main class="auth-wrap">
+      <section class="panel auth-panel">
+        <p class="eyebrow">WELCOME TO PITCHBOOK</p>
+        <h1>Account access</h1>
+        <p class="muted">
+          Register as a customer or sign in to manage your bookings.
+        </p>
+        <label
+          >Name
+          <input id="name" autocomplete="name" placeholder="Your name" /></label
+        ><label
+          >Email
+          <input
+            id="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com" /></label
+        ><label
+          >Password
+          <input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="At least 8 characters"
+        /></label>
+        <div class="auth-actions">
+          <button id="register" class="btn">Create account</button
+          ><button id="login" class="btn btn-secondary">Sign in</button>
+        </div>
+        <p id="message" role="status"></p>
+      </section>
+    </main>
+    <script src="/static/js/login.js"></script>
+  </body>
+</html>

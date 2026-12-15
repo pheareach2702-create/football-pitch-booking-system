@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PitchBook | Football Pitch Booking</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">⚽ PitchBook</a>
+      <nav>
+        <a href="#pitches">Pitches</a><a href="#my-bookings">My bookings</a
+        ><a href="/login">Account</a><span id="user-label"></span
+        ><button class="btn btn-ghost" id="logout">Logout</button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">PLAY MORE. PLAN LESS.</p>
+          <h1>Find your pitch.<br /><span>Booking your game.</span></h1>
+          <p>
+            Choose your football pitch, check the schedule and reserve your time
+            online.
+          </p>
+          <a class="btn" href="#pitches">Explore pitches</a>
+        </div>
+        <div class="hero-ball">⚽</div>
+      </section>
+      <section id="pitches">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OUR LOCATIONS</p>
+            <h2>Choose a pitch</h2>
+          </div>
+          <p class="muted">Prices shown per hour</p>
+        </div>
+        <div id="pitch-list" class="pitch-grid"><p>Loading pitches…</p></div>
+      </section>
+      <section id="booking-panel" class="panel" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">RESERVATION</p>
+            <h2 id="selected-name">Book pitch</h2>
+          </div>
+          <button id="close-booking" class="btn btn-ghost">Close</button>
+        </div>
+        <div class="booking-controls">
+          <label>Booking date<input type="date" id="booking-date" /></label
+          ><label
+            >Start time<input
+              type="time"
+              id="start-time"
+              value="18:00"
+              step="1800" /></label
+          ><label
+            >End time<input
+              type="time"
+              id="end-time"
+              value="19:00"
+              step="1800" /></label
+          ><button id="quote" class="btn btn-secondary">Calculate price</button>
+        </div>
+        <div class="availability-box">
+          <h3>Schedule for selected date</h3>
+          <p id="availability" class="muted">
+            Select a date to see existing bookings.
+          </p>
+          <div id="slot-grid" class="slot-grid"></div>
+        </div>
+        <div class="checkout">
+          <div>
+            <span class="muted">Estimated total</span
+            ><strong id="quote-result">$—</strong>
+          </div>
+          <button id="book" class="btn">Submit booking</button>
+        </div>
+        <p class="hint">
+          Online reservations are pending until confirmed by staff. Availability
+          is checked again when you submit.
+        </p>
+      </section>
+      <section id="my-bookings">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR ACTIVITY</p>
+            <h2>My bookings</h2>
+          </div>
+          <div>
+            <select id="status-filter">
+              <option value="">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="completed">Completed</option></select
+            ><button id="refresh" class="btn btn-secondary">Refresh</button>
+          </div>
+        </div>
+        <div id="my-bookings-list" class="list-panel">
+          <p class="muted">Log in to see your bookings.</p>
+        </div>
+      </section>
+      <section id="staff" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OPERATIONS</p>
+            <h2>Staff daily schedule</h2>
+          </div>
+        </div>
+        <div class="panel">
+          <label>Date<input type="date" id="staff-date" /></label
+          ><button id="staff-refresh" class="btn">Load schedule</button>
+          <div id="staff-bookings"></div>
+          <hr />
+          <h3>Create walk-in booking</h3>
+          <div class="booking-controls">
+            <label
+              >Customer name<input
+                id="walkin-name"
+                placeholder="Customer name" /></label
+            ><label>Pitch<select id="walkin-pitch"></select></label
+            ><label
+              >Start<input type="time" id="walkin-start" value="18:00" /></label
+            ><label
+              >End<input type="time" id="walkin-end" value="19:00" /></label
+            ><button id="walkin-submit" class="btn">Create walk-in</button>
+          </div>
+        </div>
+      </section>
+      <section id="admin" hidden>
+        <div class="panel">
+          <h2>Admin revenue summary</h2>
+          <button id="summary-refresh" class="btn">Refresh summary</button>
+          <p id="summary-result" class="muted"></p>
+        </div>
+      </section>
+    </main>
+    <footer>PitchBook Academic Practicum Project · Flask + MongoDB</footer>
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
